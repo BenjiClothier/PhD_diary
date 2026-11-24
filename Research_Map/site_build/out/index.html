@@ -1,0 +1,1005 @@
+<title>Geometric AD Research Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: a field notebook. Sticky tab bar for the four documents; one reading column; wide tables scroll inside themselves. */
+:root{
+  --bg:#f6f7f4; --surface:#ffffff; --fg:#1d2321; --muted:#5d6763; --rule:#d9ddd8;
+  --accent:#2f6b5e; --accent-soft:#e2eee9; --code:#eef1ed;
+  --display:"Fraunces",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131817; --surface:#1a2120; --fg:#e4e9e6; --muted:#9aa6a1; --rule:#2e3836;
+  --accent:#7cc4b2; --accent-soft:#1f3330; --code:#202927; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131817; --surface:#1a2120; --fg:#e4e9e6; --muted:#9aa6a1; --rule:#2e3836;
+  --accent:#7cc4b2; --accent-soft:#1f3330; --code:#202927; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16.5px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--rule);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px}
+.brand{font-family:var(--display);font-weight:650;font-size:17px;margin-right:auto}
+.brand small{display:block;font:12px var(--body);color:var(--muted);letter-spacing:.02em}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:600;font-size:14.5px}
+nav a:hover{color:var(--fg)}
+nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+nav a:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.doc{max-width:880px;margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:600;color:var(--accent);margin:0}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:.2em 0 .8em;text-wrap:balance}
+h2{font-family:var(--display);font-weight:650;font-size:24px;line-height:1.25;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--rule);text-wrap:balance}
+h3{font-family:var(--display);font-weight:500;font-size:19px;margin:1.8em 0 .4em;text-wrap:balance}
+p,li{max-width:70ch}
+li{margin:.25em 0}
+a{color:var(--accent)}
+.path{font-family:var(--mono);font-size:.85em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:.85em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;font-size:14.5px;width:100%;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+pre{margin:0;padding:14px 16px;font:13px/1.55 var(--mono);white-space:pre}
+pre code{background:none;padding:0}
+blockquote{margin:1em 0;padding:.6em 1.1em;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-family:var(--display);font-size:18px}
+blockquote p{margin:.3em 0}
+img{display:block;max-width:100%;height:auto;margin:1em auto;background:#fff;border-radius:8px;border:1px solid var(--rule);padding:8px}
+em{color:inherit}
+math{font-size:1.05em}
+math[display="block"]{overflow-x:auto;max-width:100%}
+.doc[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){nav a{transition:background .15s,color .15s}}
+</style>
+<header><div class="bar">
+  <div class="brand">Geometric AD Research Map<small>24 Jun – 23 Nov 2026 · built from the project's own summaries</small></div>
+  <nav aria-label="Documents"><a href="#compass" data-tab="compass">Compass</a><a href="#map" data-tab="map">Map</a><a href="#directions" data-tab="directions">Directions</a><a href="#proposal" data-tab="proposal">Proposal</a></nav>
+</div></header>
+<main>
+<section id="v-compass" class="doc" data-view="compass"><p class="eyebrow">Compass</p><h1>The one-page plan: questions, next steps, parked work, decision log</h1>
+<p><em>One page. Read it first in every session. Update it whenever the direction changes, and at each weekly log. Last updated 23 Nov 2026 (first version: a proposal, to be edited by the owner and agreed with the supervisors).</em></p>
+<h2 id="the-narrative">The narrative</h2>
+<p>Data are structured. We learn the simplest structure of the data. Data that lie on this structure are normal. The simplest structure is not always learnable, so a learned tangent space serves as a surrogate.</p>
+<h2 id="where-we-stand-details-and-sources-mapmd-5">Where we stand (details and sources: <a href="#map" class="xref">MAP.md</a> §5)</h2>
+<ul>
+<li><strong>Real data.</strong> Three things have helped, all of them simple structure:
+<ul>
+<li>a convolutional denoiser's residual (slightly above nearest neighbour, held out);</li>
+<li>locality;</li>
+<li>a built-in level-and-amplitude symmetry (fewer false alarms on drifting series; development split, 3 seeds).</li>
+</ul></li>
+<li><strong>The learned tangent</strong> has not yet added detection on real data. It is thin because a single training stretch spans little of the healthy behaviour.</li>
+<li><strong>Synthetic data:</strong> the learned set, the tangent, CDC-FM noise and the label-free certificates all work as theory says.</li>
+<li><strong>No dataset has yet been chosen because it suits the method.</strong></li>
+</ul>
+<h2 id="the-three-open-questions-every-experiment-names-one-see-directionsmd-1">The three open questions (every experiment names one; see <a href="#directions" class="xref">DIRECTIONS.md</a> §1)</h2>
+<ul>
+<li><strong>Q1. Can it be learned?</strong> When can the structure be learned from the data at hand, and how can we tell without labels?</li>
+<li><strong>Q2. Known or learned?</strong> Does building in known symmetries beat learning them, and does a learned tangent add anything on top?</li>
+<li><del>Q3. Which structure is simplest?</del> <strong>Parked (owner, 23 Nov):</strong> no added complication for now. The description-length idea stays in DIRECTIONS §2 for later.</li>
+</ul>
+<h2 id="current-branch">Current branch</h2>
+<p>None agreed yet. Running: s37 (spacetime metric, GPU), s33c, SOTA_test x06. <strong>Proposal:</strong> let them finish, record their results in one card each, and open no new branch until the three questions are agreed.</p>
+<h2 id="to-look-at-unseen-or-unfinished-results-checked-23-nov-afternoon">To look at (unseen or unfinished results; checked 23 Nov, afternoon)</h2>
+<ul>
+<li><strong>s37</strong> (spacetime metric vs learned metric): run finished 23 Nov 10:18; a short-form draft report was built at 10:25, not read. <code>SG_AD/out/s37/</code> (logs <code>logs/run.log</code>, which crashed with a NameError, and <code>logs/run2.log</code>, which finished); report <code>SG_AD/docs/reports/s37/</code>.</li>
+<li><strong>s38</strong> (geodesic network): finished; draft report not read. <code>SG_AD/docs/reports/s38/</code>.</li>
+<li><strong>SOTA_test x06</strong>: the log ends 20 Nov 11:45 with <code>exit status 0</code> and <code>JOBEND</code>, so the job ended rather than died; its report build step failed (<code>No module named 'sg_ad'</code>). <code>SOTA_test/out/x06/x06.log</code>. Not relaunched.</li>
+<li><strong>s33c</strong> (per-window dimension at Tuning size): outputs complete 20 Nov 12:04 (<code>auc_table.csv</code>, <code>summary.csv</code>, <code>report_data/</code>); figures and tables built in <code>SG_AD/docs/reports/s33c/</code>, but no report text. <code>SG_AD/out/s33c/</code>.</li>
+<li><strong>Draft reports not read by the owner</strong> (<code>SG_AD/docs/reports/INDEX.md</code>): s21 and s21c–f, s29 part A, s30 tests 1–2 (with s34), s31 steps 1–2, s31 step 3, s32 and s32b, s32f, s32g, s35, s37, s38. Audited, not read: s22, s32e, s33a–b.</li>
+</ul>
+<h2 id="next-steps-proposed-in-order-the-owner-decides">Next steps (proposed, in order; the owner decides)</h2>
+<ol type="1">
+<li><strong>Agree Q1–Q3 and the paper list</strong> with the supervisors (<a href="#directions" class="xref">DIRECTIONS.md</a> §4).</li>
+<li><strong>Screen datasets</strong> with existing code: ECG beats first, then DCASE (in hand), image features, a multi-unit set. Choose by learnability, not by score (DIRECTIONS §3). <em>Serves Q1.</em></li>
+<li><strong>Outline Paper B</strong> from existing results, and list the missing seeds. No new runs. <em>Serves Q1.</em></li>
+<li><strong>s36:</strong> known symmetries built in, plus a learned tangent for the rest, on Tuning's drifting series and the screened dataset. <em>Serves Q2; this is Paper A.</em></li>
+</ol>
+<h2 id="parked-not-pursued-until-one-of-q1q3-needs-it">Parked (not pursued until one of Q1–Q3 needs it)</h2>
+<ul>
+<li>Spacetime metric and geodesic network (s37, s38 after s37 finishes).</li>
+<li>Exp/Log maps.</li>
+<li>Stretch-denoiser variants.</li>
+<li>Posterior read-outs.</li>
+<li>New 12-view members.</li>
+<li>s20b.</li>
+<li>New Volcano and Earthquake experiments.</li>
+<li>Tsunami_AD.</li>
+<li>The 12 Nov "healthy novelty" headline as it stands.</li>
+</ul>
+<h2 id="decision-log">Decision log</h2>
+<p><em>How to read it.</em> One row per change of direction. Add a row before starting anything that fits none of Q1–Q3, and say what is parked because of it. Dates before 23 Nov are reconstructed from the logs (MAP §2).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>date</th>
+<th>from → to</th>
+<th>who</th>
+<th>stated reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~15 Jul (week 4)</td>
+<td>MVTec image features → TSB-AD univariate series</td>
+<td>owner</td>
+<td>"a harder baseline"</td>
+</tr>
+<tr>
+<td>16 Sep (week 12)</td>
+<td>elaborate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(L, d)</annotation></semantics></math> pipeline → closed-form Hankel_AD</td>
+<td>owner</td>
+<td>something simple enough to verify</td>
+</tr>
+<tr>
+<td>22 Sep</td>
+<td>+ local CDC scorer (Hankel_CDC_AD)</td>
+<td>owner</td>
+<td>non-stationary series</td>
+</tr>
+<tr>
+<td>29 Sep</td>
+<td>graph-based CDC → learned estimators (DG_AD)</td>
+<td>owner</td>
+<td>scaling cost; no gain over NN</td>
+</tr>
+<tr>
+<td>30 Sep</td>
+<td>write Hankel_AD up as a paper</td>
+<td>supervisors</td>
+<td>draft later judged modest novelty, not submitted</td>
+</tr>
+<tr>
+<td>19 Oct</td>
+<td>+ nearest-point maps (NP_AD)</td>
+<td>owner</td>
+<td>an exact nearest point on the healthy set</td>
+</tr>
+<tr>
+<td>22 Oct</td>
+<td>the 12 views become the yardstick</td>
+<td>owner and Claude</td>
+<td>leaderboard update of 20 Oct</td>
+</tr>
+<tr>
+<td>27 Oct</td>
+<td>DG_AD → Wavelet_AD</td>
+<td>owner</td>
+<td>multi-scale; the owner's wavelet package</td>
+</tr>
+<tr>
+<td>28 Oct</td>
+<td>"stick with geometry until it works"</td>
+<td>supervisor</td>
+<td>—</td>
+</tr>
+<tr>
+<td>30 Oct</td>
+<td>leave the baseline track → SG_AD</td>
+<td>owner</td>
+<td>build principled geometric DL; find what it is good at</td>
+</tr>
+<tr>
+<td>3 Nov</td>
+<td>aim: "which score detects what"</td>
+<td>owner</td>
+<td>average VUS-PR only a reference</td>
+</tr>
+<tr>
+<td>4–6 Nov</td>
+<td>+ Volcano_AD, Earthquake_AD, Tsunami_AD</td>
+<td>owner, after the supervisor meeting</td>
+<td>applications</td>
+</tr>
+<tr>
+<td>11 Nov</td>
+<td>drop statistical read-outs; geometric read-outs only</td>
+<td>owner</td>
+<td>"far too complicated"</td>
+</tr>
+<tr>
+<td>12 Nov</td>
+<td>cross-domain paper; DCASE first (Sound_AD)</td>
+<td>owner</td>
+<td>TSB-AD results alone weak</td>
+</tr>
+<tr>
+<td>18 Nov</td>
+<td>"rare is not abnormal"; + SOTA_test</td>
+<td>owner</td>
+<td>judge where geometry tells new-healthy from faulty</td>
+</tr>
+<tr>
+<td>20 Nov</td>
+<td>+ spacetime metric, geodesic network</td>
+<td>owner</td>
+<td>learn the metric from the denoiser's spacetime geometry</td>
+</tr>
+<tr>
+<td>23 Nov</td>
+<td>research map; proposal to streamline</td>
+<td>owner</td>
+<td>lost direction; too many branches</td>
+</tr>
+<tr>
+<td>23 Nov</td>
+<td>Q3 (description length) and Paper C parked</td>
+<td>owner</td>
+<td>no added complication for now</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="v-map" class="doc" data-view="map"><p class="eyebrow">Map</p><h1>Six months, phase by phase: what was tried, found and corrected</h1>
+<p><em>Written 23 Nov 2026 for the owner, and usable to brief the supervisors. It looks back. Where to go next is in <a href="#directions" class="xref">DIRECTIONS.md</a> (missed ideas, datasets, papers) and <a href="#compass" class="xref">COMPASS.md</a> (the one-page plan); the proposed new way of working is in <a href="#proposal" class="xref">PROPOSAL_new_organisation.md</a>.</em></p>
+<p><strong>What this is built from (read it before trusting a detail).</strong> Summary documents only, not every log entry:</p>
+<ul>
+<li>the STATUS files of SG_AD, Wavelet_AD, Volcano_AD, Earthquake_AD, Sound_AD and SOTA_test;</li>
+<li>each weekly log's focus section, and the Week 18 and Week 20 highlights;</li>
+<li>Hankel_AD's report of 1 Oct and Hankel_CDC_AD's results summary;</li>
+<li>DG_AD's audit of 27 Oct ("the build-and-abandon pattern") and SG_AD's audit of 12 Nov ("audit of the paper's claims").</li>
+</ul>
+<p>Where this map and a log entry disagree, the log entry wins. Each number is quoted from the document named beside it; nothing here was re-run.</p>
+<p><strong>Status labels.</strong> <em>Real, held-out</em>: TSB-AD's Eva split or another untouched test set. <em>Real, development</em>: TSB-AD's Tuning split or a dataset's development part. <em>Synthetic</em>: generated data with a known answer. <em>Reading</em>: an explanation that has not been tested (mine unless attributed).</p>
+<p><strong>Terms used throughout.</strong></p>
+<ul>
+<li><em>Window (delay vector):</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> consecutive samples of a series. The <em>healthy set</em> is the set of windows a healthy system produces.</li>
+<li><em>Denoiser <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>:</em> a network trained to remove added noise from healthy windows. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(x)</annotation></semantics></math> is the <em>clean estimate</em>; the <em>residual</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r = x - D(x)</annotation></semantics></math> is the anomaly evidence.</li>
+<li><em>Tangent:</em> the directions in which healthy windows vary at a point. The <em>metric network</em> (RMM, Riemannian metric matching) learns them; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> projects onto them. <em>Tangent share</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>P</mi><mi>r</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>r</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= \lVert Pr\rVert^2/\lVert r\rVert^2</annotation></semantics></math>.</li>
+<li><em>CDC (carré du champ):</em> the operator that defines the tangent from how a diffusion spreads. <em>CDC-FM:</em> flow matching with noise stretched along the tangent.</li>
+<li><em>Nearest neighbour (NN):</em> distance to the closest training window. <em>12 views:</em> an average of NN scores over 12 fixed representations of the window (no geometry); the project's strongest number, kept as a reference.</li>
+<li><em>TSB-AD-U:</em> a benchmark of univariate series. <em>Tuning</em> = 48 development series; <em>Eva</em> = 350 held-out series. <em>VUS-PR:</em> its main metric (0 to 1, higher is better).</li>
+</ul>
+<hr />
+<h2 id="1-the-whole-path-in-one-picture">1. The whole path in one picture</h2>
+<p><img src="lineage.svg" alt="Lineage of the project, phase by phase" /></p>
+<p><em>How to read it.</em> Time runs downward, one box per phase. Each node is one experiment or group, or one decision. An arrow means "led to". Green: positive on real data. Yellow: positive on synthetic data, or weak evidence. Red: negative. Grey: mixed, or a reference. Blue: a decision. The dotted line marks what was left behind when the work moved from image features (many samples) to single univariate series (few samples).</p>
+<p><strong>The path in five sentences.</strong></p>
+<ol type="1">
+<li>The idea started on image features (MVTec AD), where the carré du champ tangent gave a small gain on a benchmark already at its ceiling.</li>
+<li>In mid-July the work moved to TSB-AD univariate series "for a harder benchmark", and stayed there for about 17 of the 21 weeks.</li>
+<li>On those series every learned or estimated tangent added little or nothing over simpler scores. The real-data gains came from locality (Hankel_CDC_AD), a convolutional denoiser (DG_AD) and, in November, a built-in symmetry (s31).</li>
+<li>By November the reason was found: each series offers one short healthy stretch, and the tangent cannot be learned from so little of the healthy behaviour (s18, s32e, s32g).</li>
+<li>The response was to look for other domains (12 Nov onwards). So far the tangent has not helped on real data there either, but no domain has yet been chosen because it suits the method.</li>
+</ol>
+<hr />
+<h2 id="2-the-path-phase-by-phase">2. The path, phase by phase</h2>
+<p>Each phase gives: why it started; what was found; what it led to; what was later corrected.</p>
+<h3 id="phase-0-carré-du-champ-on-image-features-24-jun--14-jul-weekly-logs-weeks-13">Phase 0. Carré du champ on image features (24 Jun – 14 Jul; weekly logs, weeks 1–3)</h3>
+<ul>
+<li><strong>Why.</strong> Nearest neighbour breaks down in high dimension. A tangent from the carré du champ might generalise across sparsely sampled healthy structure (Week 1 focus).</li>
+<li><strong>Found.</strong> CDC drift on PatchCore features of MVTec AD raised mean image AUROC from 0.9916 to 0.9952 over 15 categories; 7 categories were at or near 1.0 for both (<code>Weekly_Logs/Week_03/Week_03_July8.md</code>, results table). <em>Real, single run.</em></li>
+<li><strong>Caveats.</strong> These are my readings and were not checked:
+<ul>
+<li>the benchmark is at its ceiling;</li>
+<li>the hyperparameters came from a per-category Optuna search, and MVTec AD has no validation split, so the search probably optimised the test AUROC (Week 2 log).</li>
+</ul></li>
+<li><strong>Led to.</strong> "Find a harder baseline" (Week 4), which became TSB-AD.</li>
+<li><strong>Why it matters now.</strong> This is the only phase in which the method ran on data with dense coverage: pretrained features and many patches per image. Section 5 shows that coverage is what the learned tangent needs.</li>
+</ul>
+<h3 id="phase-1-cdc-on-delay-vectors-tsb-ad-15-jul--15-sep-weeks-411">Phase 1. CDC on delay vectors, TSB-AD (15 Jul – 15 Sep; weeks 4–11)</h3>
+<ul>
+<li><strong>Why.</strong> A harder benchmark. Each series' windows are treated as points near a phase-space manifold.</li>
+<li><strong>Found.</strong>
+<ul>
+<li>Across 870 series, CDC scored 0.488 VUS-PR against 0.51 for a robust PCA baseline (Week 4).</li>
+<li>Choosing the window length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> and dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> became the main task from week 8 to week 11 ("Find L!!").</li>
+<li>Week 11 reported a "SOTA breakthrough" of 0.6157 over 857 series.</li>
+</ul></li>
+<li><strong>Corrected.</strong> Week 12 found that the VUS-PR sliding window had been held constant, whereas TSB-AD derives it per series; the Week 11 figure was not on the official protocol or split. The owner then deliberately simplified the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(L, d)</annotation></semantics></math> pipeline (Week 12 focus).</li>
+<li><strong>Led to.</strong> Hankel_AD.</li>
+</ul>
+<h3 id="phase-2-hankel_ad-and-hankel_cdc_ad-16-sep--6-oct-weeks-1214">Phase 2. Hankel_AD and Hankel_CDC_AD (16 Sep – 6 Oct; weeks 12–14)</h3>
+<ul>
+<li><strong>Why.</strong> First, a simple closed-form detector that could be verified end to end: one global subspace of delay vectors per series. Second, a local tangent version (CDC at the nearest healthy window) for non-stationary series.</li>
+<li><strong>Found.</strong>
+<ul>
+<li>Global subspace: Eva 0.573 VUS-PR after an audit fixed five bugs. The derivation of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(L, d)</annotation></semantics></math> rule did not hold under its own setup. The 0.613 ensemble used test-period calibration and its gain was almost all on one dataset family (<code>Hankel_AD/docs/report_2026-10-01.md</code> §1). <em>Real, held-out.</em></li>
+<li>CDC tangent against plain NN: no difference (Tuning +0.019, p = 0.31; 27 OPPORTUNITY series −0.006, p = 0.37). Both were about 10 times the global subspace on OPPORTUNITY (multi-regime human activity). <strong>The gain came from locality, not from the tangent</strong> (<code>Hankel_CDC_AD/docs/cdc_vs_distance_results_summary.md</code>). <em>Real.</em></li>
+<li>Most "sequence" anomalies become ordinary shape anomalies once the window spans them (taxonomy v2).</li>
+<li>Whakaari tremor, 5–6 Oct: a plain tremor-level alarm did better than Hankel_AD (Week 14).</li>
+</ul></li>
+<li><strong>Supervisors, 30 Sep.</strong> Write Hankel_AD up as a paper. The internal draft judged its novelty modest; it was not submitted (Week 14).</li>
+<li><strong>Led to.</strong> DG_AD. The CDC package scaled badly and never beat NN, so the geometry was to be learned by networks.</li>
+</ul>
+<h3 id="phase-3-dg_ad-learned-geometry-and-np_ad-29-sep--27-oct-weeks-1417">Phase 3. DG_AD (learned geometry) and NP_AD (29 Sep – 27 Oct; weeks 14–17)</h3>
+<ul>
+<li><strong>Why.</strong> Amortise the carré du champ with networks (a denoiser plus a metric network), with no graph to build per dataset.</li>
+<li><strong>Found.</strong>
+<ul>
+<li>The frozen learned score scored Eva 0.594, <strong>+0.026 [+0.007, +0.045] over single-view NN</strong> (5 seeds). This is the project's only held-out comparison.</li>
+<li>The gain belongs to the denoiser. The learned tangent added +0.008 [−0.006, +0.023], unresolved. A closed-form, network-free tangent removal added +0.024 [+0.014, +0.035] on Eva (<code>SG_AD/docs/audit_paper_claims_2026-11-12.md</code>, claims 2 and 8). <em>Real, held-out.</em></li>
+<li>16 Oct: most of the projector's error lies in its target, the clean estimate, not in the network.</li>
+<li>After TSB-AD's leaderboard update of 20 Oct, the 12 views reached 0.639 on Tuning and 0.675 on Eva, using no geometry at all.</li>
+<li>Haar ladder, per-series U-Net (−0.149 against the 12 views), <code>fiberad</code> energy detector (−0.180), NP_AD nearest-point maps (0.489 against DG_AD's 0.532).</li>
+</ul></li>
+<li><strong>Audit, 27 Oct</strong> (<code>DG_AD/docs/audit_method_pattern_2026-10-27.md</code>, at the owner's request). It named the <strong>build-and-abandon pattern</strong>:
+<ul>
+<li>geometric corrections were worth 0 to 0.02; representation, scale and normalisation were worth about 0.1;</li>
+<li>designs that synthetic data selected, real data rejected;</li>
+<li>the data were checked only after each method was built;</li>
+<li>a disappointing design was replaced rather than ablated.</li>
+</ul></li>
+<li><strong>Eva looks used:</strong> 2 (7 Oct, 22 Oct).</li>
+<li><strong>Led to.</strong> Wavelet_AD.</li>
+</ul>
+<h3 id="phase-4-wavelet_ad-27--30-oct">Phase 4. Wavelet_AD (27 – 30 Oct)</h3>
+<ul>
+<li><strong>Why.</strong> Multi-scale detection with the owner's wavelet package; why does it fall short of the 12 views?</li>
+<li><strong>Found</strong> (<code>Wavelet_AD/STATUS.md</code>).
+<ul>
+<li>Wavelet energy scored 0.542 against 0.639 for the 12 views. It was the best score on 1–3-sample anomalies.</li>
+<li>The best window length follows the anomaly's length, not the period.</li>
+<li>The best fixed combination was 12 views plus a window-statistics member, 0.681.</li>
+<li>A phase score detected synthetic timing anomalies well, but added only about +0.01 on Tuning as an extra member.</li>
+</ul></li>
+<li><strong>Supervisors, 28 Oct.</strong> "Does time-series data lie on a manifold?" About 4 dimensions at large neighbourhoods; noise dominates at small ones. Supervisor direction: "stick with geometry until it works", "make the learned CDC work".</li>
+<li><strong>Owner, 30 Oct.</strong> Leave the statistical-baseline track; find what learned geometry is good at, then the problem that suits it.</li>
+<li><strong>Led to.</strong> SG_AD.</li>
+</ul>
+<h3 id="phase-5-sg_ad-tools-30-oct--8-nov">Phase 5. SG_AD tools (30 Oct – 8 Nov)</h3>
+<ul>
+<li><strong>Found</strong> (<code>SG_AD/STATUS.md</code>).
+<ul>
+<li><em>Synthetic:</em> a convolutional denoiser learns the projection, the tangents and the dimension, and leaves unseen healthy windows healthy (s01). It needs a CNN, not an MLP (s09, s13). With a CNN backbone, RMM learns the tangent (s12 Part A).</li>
+<li><em>Tuning:</em> the whole-window residual scored 0.484 (s02b). The tangent plane adds nothing, and the median learned dimension is 1 (s12 Part B). About half the anomalies are barely seen by any score (s14).</li>
+<li>The learned dimension follows how much of the healthy set the data cover, not the number of windows (s18, s18b; tori, one seed).</li>
+</ul></li>
+<li><strong>Supervisors, 4 Nov:</strong> five questions (Week 19): "4d seems small"; island hopping; a label-free measure of the manifold's accuracy; make the MLP act as a CNN; which lens for volcano and earthquake data.</li>
+<li><strong>Led to.</strong> s18–s23, and three application projects (Volcano 4 Nov, Earthquake 4 Nov, Tsunami 6 Nov; Tsunami never started).</li>
+</ul>
+<h3 id="phase-6-projectors-read-outs-and-applications-4--12-nov">Phase 6. Projectors, read-outs and applications (4 – 12 Nov)</h3>
+<ul>
+<li><strong>Designs.</strong> Four design notes in two days (10–11 Nov): a projector network (four architectures), a multi-scale network (three architectures), the nuisance bundle, and tangent novelty. Most were not built.</li>
+<li><strong>Found.</strong>
+<ul>
+<li>Noise along the learned tangent turns a denoiser into a projection on tori; the same noise in random directions does not (s21–s21f). <em>Synthetic, 3 seeds.</em></li>
+<li>A fibre-trained projector and label-free certificates of its accuracy work on known answers (s22). <em>Synthetic.</em></li>
+<li>Stretch denoiser and posterior read-outs (s25–s28): about the same detection as the old residual. The owner dropped the statistical read-outs on 11 Nov ("far too complicated").</li>
+<li>A learned set does not penalise new-but-healthy windows, while NN does (s30 test 1). The plain residual does this; the tangent adds nothing. <em>Synthetic, one seed.</em></li>
+<li>Volcano v03 and GNSS e02: data pipelines verified; few events; mixed.</li>
+</ul></li>
+<li><strong>Owner, 12 Nov.</strong> A cross-domain paper, "learned tangent geometry under healthy novelty". The same-day audit found that every tangent claim rested on synthetic data.</li>
+</ul>
+<h3 id="phase-7-rare-is-not-abnormal-sound_ad-and-sota_test-12--23-nov">Phase 7. "Rare is not abnormal": Sound_AD and SOTA_test (12 – 23 Nov)</h3>
+<ul>
+<li><strong>Found.</strong>
+<ul>
+<li><strong>Built-in level and amplitude symmetry cuts false alarms on drifting series.</strong> Mean false-alarm share on 13 drifting series: 0.57 for a control trained alike, 0.32 for the equivariant network. The difference is −0.26 [−0.42, −0.10], with no resolved loss of anomalies, over 3 seeds (s31 step 3). <em>Real, development; draft.</em></li>
+<li>The learned tangent holds a small time shift on 11 of 48 series (s32). At matched size it has no advantage over local PCA (s32b, s32f). Cutting training to a short stretch empties it; the stretch's position does not matter (s32e audited, s32g). <em>Real, development.</em></li>
+<li>Against NN on normalised windows, the learned set's advantage remains for a new period but not for a new amplitude (s34). <em>Synthetic.</em></li>
+<li>CDC-FM with the metric network's noise on 19 real series: no detection change (s35).</li>
+<li>DCASE machine sound:
+<ul>
+<li>log-mel clip features are high-dimensional (25–60) and nearly Gaussian (d01);</li>
+<li>the tangent share does not separate healthy new-condition clips from faulty ones on real data (d03 stage 1, audited);</li>
+<li>adding about 30 new-condition clips helps the learned denoiser more than NN, +0.072 [+0.040, +0.110] (d03, d07; 3 seeds; cause untested);</li>
+<li>on a synthetic machine, the learned tangent beats the true direction and local PCA (d04).</li>
+</ul></li>
+<li>Against published state of the art, official protocols (SOTA_test): DCASE about 60.7 against 78.09; PTB-XL ECG AUC 0.768 against 0.860. On both, the orthogonal residual is below the plain residual.</li>
+</ul></li>
+<li><strong>20 Nov.</strong> A new branch: a spacetime metric and a geodesic network (s37 running on a GPU since 23 Nov; s38 draft).</li>
+</ul>
+<hr />
+<h2 id="3-assumptions-that-steered-the-work">3. Assumptions that steered the work</h2>
+<p><em>How to read it.</em> One row per assumption that changed where the time went. "Tested" says whether, and when, it was checked. The last column is the outcome. Rows marked <em>reading</em> are my judgement, not a logged finding.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>assumption</th>
+<th>entered</th>
+<th>tested?</th>
+<th>outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>TSB-AD-U is a good place to show learned geometry</td>
+<td>Week 4 (15 Jul), "a harder baseline"</td>
+<td>late: s18 (4 Nov), s32e and s32g (16–17 Nov)</td>
+<td><strong>False for the learned tangent.</strong> One short healthy stretch per series covers too little of the healthy behaviour. About 17 of 21 weeks were spent there.</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Success means a higher average VUS-PR</td>
+<td>Week 4 to 30 Oct</td>
+<td>dropped 30 Oct and 3 Nov</td>
+<td>Averages hid where methods work (27 Oct audit, P6). VUS-PR rewards scores that are flat inside anomalies (Wavelet r01). It led to the leaderboard chase and the 12-view track.</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>The geometric correction (tangent, fibre, curvature) is where the gain is</td>
+<td>Phase 0 onwards</td>
+<td>yes, repeatedly</td>
+<td>Corrections were worth 0–0.02; representation and scale about 0.1 (27 Oct audit, P1). Still true in November.</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>A known-answer pass on synthetic data predicts a gain on real data</td>
+<td>throughout</td>
+<td>yes</td>
+<td>Repeatedly false: 27 Oct audit P3; s21 to s35; s28 phase 1 to phase 2; s30 to d03 stage 1.</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Healthy windows lie on a clean, low-dimensional set at the working scale</td>
+<td>Phases 0–3</td>
+<td>after building (28 Oct; d01)</td>
+<td>Partly. About 4 dimensions at coarse scale on Tuning, noise-dominated at fine scale. DCASE log-mel: 25–60 dimensions, nearly Gaussian.</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>The tangent has to be learned</td>
+<td>DG_AD, SG_AD</td>
+<td>partly (s31 step 3, s34)</td>
+<td>The clearest real-data gain came from a <strong>known</strong> symmetry built into the network, not a learned tangent.</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>More or shared data fixes the data limit</td>
+<td>s07</td>
+<td>yes</td>
+<td>Sharing across unrelated series did not help. Pooling related units looked better (GNSS e02) but is confounded.</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>A graph-estimated CDC tangent differs from plain NN</td>
+<td>Phases 1–2</td>
+<td>yes</td>
+<td>No difference (Hankel_CDC_AD).</td>
+</tr>
+<tr>
+<td>A9</td>
+<td>Week 11's benchmark figure was state of the art</td>
+<td>Week 11</td>
+<td>Week 12</td>
+<td>Protocol bug; withdrawn.</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>A learned dimension near 1 means the network failed</td>
+<td>s12 Part B</td>
+<td>not tested</td>
+<td><em>Reading:</em> with about 1,900 windows, a one-dimensional model may be the right choice; a model-selection argument predicts it (DIRECTIONS §2).</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>The MVTec gain was real</td>
+<td>Week 3</td>
+<td>never re-checked</td>
+<td><em>Reading:</em> probably tuned on test labels; at ceiling.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-too-complicated-or-too-simple">4. Too complicated, or too simple?</h2>
+<p><em>My assessment.</em></p>
+<p><strong>Too complicated:</strong></p>
+<ul>
+<li><strong>Choosing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(L, d)</annotation></semantics></math></strong> (weeks 8–11). The owner simplified it in week 12.</li>
+<li><strong>Statistical read-outs on top of the residual:</strong> fitted nulls, posterior priors, calibrated maxima (o01, s25, s27b). All dropped.</li>
+<li><strong>Architectures designed before the basic component worked on real data.</strong> Seven architectures across two design notes on 10–11 Nov. The spacetime metric and geodesic network (20 Nov) opened while the tangent still had no real-data gain.</li>
+<li><strong>The process.</strong>
+<ul>
+<li>Eleven repositories in five months, with 262 KB of rules (14–30 KB each, mostly duplicated).</li>
+<li>A 1 MB progress log in SG_AD alone, after 24 days.</li>
+<li>Three report forms plus audits, highlights, a presentation site, paper plans, and audits of paper plans.</li>
+</ul></li>
+</ul>
+<p><strong>Too simple, or too late:</strong></p>
+<ul>
+<li><strong>Baselines.</strong> DG_AD used single-view NN. s30 used NN on raw windows; s34 fixed that a week later.
+<ul>
+<li>No mixture of factor analysers, and no local PCA with a principled choice of dimension, has been run.</li>
+<li>Yet that is the classical "simplest local structure" model, and the obvious baseline for the narrative (12 Nov audit, §3.3).</li>
+</ul></li>
+<li><strong>Checks on the data.</strong> Done after each method was built (27 Oct audit, P2).</li>
+<li><strong>Seeds.</strong> One seed for most results until mid-November.</li>
+<li><strong>The dataset.</strong> Never screened against what the method needs (DIRECTIONS §3).</li>
+</ul>
+<p>The pattern in one line: effort went into the scoring machinery, while choosing the data and the baselines got little.</p>
+<hr />
+<h2 id="5-what-holds-today">5. What holds today</h2>
+<p><em>How to read it.</em> One row per claim that is worth carrying forward, positive or negative. The grade is the strongest evidence behind it. Draft results have not been independently checked. This table is the seed for a claims ledger (<code>FINDINGS.md</code>; see the proposal).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>claim</th>
+<th>grade</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>A convolutional denoiser's residual is slightly above single-view NN on TSB-AD-U: +0.026 [+0.007, +0.045]</td>
+<td>real, held-out, 5 seeds</td>
+<td>DG_AD; 12 Nov audit, claim 8</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>A closed-form tangent removal adds +0.024 [+0.014, +0.035] over its residual; the learned tangent's +0.008 is unresolved</td>
+<td>real, held-out</td>
+<td>12 Nov audit, claim 2</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Locality beats one global subspace on multi-regime data (about 10×); a CDC tangent adds nothing over NN</td>
+<td>real, one family</td>
+<td>Hankel_CDC_AD summary</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>A built-in level and amplitude symmetry cuts false alarms on drifting series, with no resolved loss of anomalies</td>
+<td>real, development, 3 seeds; draft</td>
+<td>s31 step 3</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>On real series the learned tangent is thin, adds no detection, and has no edge over local PCA at matched size</td>
+<td>real, development</td>
+<td>s12B, s17, s32b, s32f, s35, x02</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>The tangent is thin because the training data span little of the healthy behaviour, not because of where they sit</td>
+<td>real, development; s32e audited</td>
+<td>s32e, s32g, s28 phase 2</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>At benchmark sizes the learned dimension measures coverage, not the true dimension</td>
+<td>synthetic, one seed</td>
+<td>s18, s18b</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>A learned set does not penalise a new healthy period, while NN does even after normalising; for a new amplitude, normalised NN does as well</td>
+<td>synthetic, one seed</td>
+<td>s30, s34</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Noise along the learned tangent makes a denoiser a projection; random directions do not</td>
+<td>synthetic, 3 seeds; no real-data effect</td>
+<td>s21–s21f, s35</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>The healthy residual and idempotence rank projectors by their true error, without labels</td>
+<td>synthetic</td>
+<td>s22</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>A CNN, not an MLP, gives accurate learned geometry</td>
+<td>synthetic, plus Tuning (MLP −0.088)</td>
+<td>s09, s11, s13, s23</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>On DCASE the tangent share does not separate healthy new-condition clips from faults; a few new-condition clips help the learned denoiser more than NN</td>
+<td>real; d03 audited, d07 draft</td>
+<td>Sound_AD</td>
+</tr>
+<tr>
+<td>F13</td>
+<td>Far below published state of the art on DCASE (61 vs 78) and PTB-XL (0.77 vs 0.86); the orthogonal residual is below the plain residual</td>
+<td>real, official protocols; draft</td>
+<td>SOTA_test x01–x03</td>
+</tr>
+<tr>
+<td>F14</td>
+<td>The 12 views (no geometry) reach 0.639 Tuning and 0.675 Eva</td>
+<td>real, held-out</td>
+<td>DG_AD, Wavelet_AD</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What these say together</strong> (my reading):</p>
+<ol type="1">
+<li>The binding problem has been the data, not the method. Learned geometry needs coverage, and the chosen benchmark gives one short stretch per series.</li>
+<li>Every real-data gain so far came from a simple structure: locality, a convolutional prior, a known symmetry.
+<ul>
+<li>Each is a "simplest structure" in the narrative's sense.</li>
+<li>The learned tangent, the narrative's surrogate, has not yet helped on real data.</li>
+</ul></li>
+<li>That fits the narrative's caveat, and suggests an order:
+<ul>
+<li>build in known structure first;</li>
+<li>learn structure where the data cover it;</li>
+<li>use a tangent only where the data support one;</li>
+<li>use a principled rule (description length; DIRECTIONS §2) to decide between them.</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="6-what-is-unfinished-23-nov">6. What is unfinished (23 Nov)</h2>
+<p>From <code>SG_AD/docs/reports/INDEX.md</code> and the STATUS files:</p>
+<ul>
+<li><strong>Running:</strong> s37 (spacetime metric against RMM, GPU, launched 23 Nov), s33c (dimension by region at Tuning size), and SOTA_test x06 (why the orthogonal residual loses on PTB-XL, launched 20 Nov).</li>
+<li><strong>Draft reports, not audited:</strong> s21, s29a, s30, s31, s31 step 3, s32, s32f, s32g, s35, s38. Sound_AD d04, d05 and d07 are also drafts. Most SG_AD experiments before s20 have no report at all.</li>
+<li><strong>Planned, not run:</strong> s22 phase B, s36 (known symmetries plus a learned tangent for the rest), a capped survey of domains, ESA-ADB stage 0, d06, d08, and the third Eva look.</li>
+<li><strong>Never started:</strong> Tsunami_AD.</li>
+</ul>
+</section>
+<section id="v-directions" class="doc" data-view="directions"><p class="eyebrow">Directions</p><h1>What may have been missed, which data to use, three papers</h1>
+<p><em>Written 23 Nov 2026 for the owner and supervisors. It builds on <a href="#map" class="xref">MAP.md</a>: F1–F14 are its claims, A1–A11 its assumptions. Everything here is a proposal. Nothing in it has been run, and every literature point comes from a quick web search on 23 Nov; none of the papers has been read in full yet.</em></p>
+<hr />
+<h2 id="1-the-narrative-restated-so-it-can-be-tested">1. The narrative, restated so it can be tested</h2>
+<blockquote>
+<p>Data are structured. We want to learn the simplest structure of the data. Data that lie on this structure are normal. The simplest structure is not always learnable, so we use a learned tangent space as a surrogate.</p>
+</blockquote>
+<p>Three questions follow from it. Every future experiment should name the one it serves:</p>
+<ul>
+<li><strong>Q1. Can it be learned?</strong> When can the structure be learned from the data at hand, and how can we tell without labels? This covers coverage, memorisation, dimension and label-free certificates.</li>
+<li><strong>Q2. Known or learned?</strong> Where part of the structure is known (a symmetry such as level, amplitude, time shift or speed), does building it in beat learning it? And does a learned tangent add anything on top?</li>
+<li><strong>Q3. Which structure is simplest?</strong> Does choosing the structure by description length (section 2) give a better score, a better dimension or a better weighting than the hand-made choices so far?</li>
+</ul>
+<hr />
+<h2 id="2-what-may-have-been-missed-simplicity-as-a-principle-occam-mdl-kolmogorov">2. What may have been missed: simplicity as a principle (Occam, MDL, Kolmogorov)</h2>
+<p><strong>The gap.</strong> The narrative says "simplest structure", but no experiment has defined "simplest" or used it to choose anything. Dimensions, read-out levels, the weighting of tangent against orthogonal residual, and the network's size were all chosen by hand or by labelled results.</p>
+<p><strong>The principle.</strong> Minimum description length (MDL) gives "simplest" a precise meaning:</p>
+<ul>
+<li>describe the data with a model plus the data given the model;</li>
+<li>prefer the model that makes the total shortest.</li>
+</ul>
+<p>Three precedents match our narrative closely:</p>
+<ul>
+<li><strong>Rissanen, "MDL denoising"</strong> (IEEE Trans. Inf. Theory 46(7), 2000). Noise is <em>defined</em> as the incompressible part of the data, and the signal as the compressible part. Our clean estimate and residual are the same split. <a href="https://arxiv.org/abs/cs/0609138" target="_blank" rel="noopener">abstract via secondary sources</a></li>
+<li><strong>Kolmogorov's structure function</strong> (Vereshchagin &amp; Vitányi, IEEE Trans. Inf. Theory, 2004). This is the theory of "the simplest model that explains the data"; a good model identifies which bits of an object are noise. <a href="https://arxiv.org/abs/cs/0204037" target="_blank" rel="noopener">arXiv cs/0204037</a></li>
+<li><strong>MDL as an anomaly score:</strong> "The Odd One Out" (Smets &amp; Vreeken, SDM 2011) scores a point by its code length under a model of the normal data, on binary data. <a href="https://vreeken.groups.cispa.de/pubs/2011/occc-smets,vreeken.pdf" target="_blank" rel="noopener">paper</a> For time series, compression-based dissimilarity (Keogh, Lonardi &amp; Ratanamahatana, KDD 2004) is a parameter-free version. <a href="https://www.cs.ucr.edu/~eamonn/SIGKDD_2004_long.pdf" target="_blank" rel="noopener">paper</a></li>
+</ul>
+<p><strong>What it would change for us.</strong> All of the following are untested readings.</p>
+<ol type="1">
+<li><strong>One score with a principled weighting.</strong> Locally, model healthy windows as a point on the structure plus noise.
+<ul>
+<li>The tangent (dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>) has spread <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\sigma_t</annotation></semantics></math>; the other directions have noise level <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>n</mi></msub><annotation encoding="application/x-tex">\sigma_n</annotation></semantics></math>.</li>
+<li>The code length of the residual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is then, up to constants, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mi>P</mi><mi>r</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup></mrow></mfrac><mo>+</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mi>r</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msubsup><mi>σ</mi><mi>n</mi><mn>2</mn></msubsup></mrow></mfrac><mo>+</mo><mstyle displaystyle="false"><mfrac><mi>d</mi><mn>2</mn></mfrac></mstyle><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup><mo>+</mo><mstyle displaystyle="false"><mfrac><mrow><mi>W</mi><mo>−</mo><mi>d</mi></mrow><mn>2</mn></mfrac></mstyle><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msubsup><mi>σ</mi><mi>n</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">L(x) \approx \frac{\lVert Pr\rVert^2}{2\sigma_t^2} + \frac{\lVert (I-P)r\rVert^2}{2\sigma_n^2} + \tfrac{d}{2}\log \sigma_t^2 + \tfrac{W-d}{2}\log\sigma_n^2 .</annotation></semantics></math></li>
+<li>This is a local Gaussian (probabilistic PCA) likelihood. Its first two terms are close to s28's whitened in-filling score, which gave mixed results on Tuning. So the data term is not new to the project.</li>
+<li><strong>What MDL adds is the model term</strong>, in points 2 to 4.</li>
+<li>It would also replace the hand weighting of tangent against orthogonal residual, and the uncapped <code>proj</code>, with one rule.</li>
+</ul></li>
+<li><strong>A principled dimension.</strong> Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> where one more direction saves fewer bits than it costs to describe (Minka, "Automatic choice of dimensionality for PCA", NIPS 2000, does this by Bayesian evidence). <a href="https://proceedings.nips.cc/paper_files/paper/2000/file/7503cfacd12053d309b6bed5c89de212-Paper.pdf" target="_blank" rel="noopener">paper</a>
+<ul>
+<li>This recasts A10. A learned dimension near 1 at Tuning sizes may be the right answer for about 1,900 windows, not a failure.</li>
+<li>It is testable on the tori, where the true dimension and the coverage are known: does the MDL choice track the learned count as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> grows (F7)?</li>
+</ul></li>
+<li><strong>Known symmetries cost almost nothing.</strong> A level, amplitude or time-shift change takes one or two numbers to describe, whatever the data size.
+<ul>
+<li>This is one candidate explanation of F4: the built-in symmetry helps where the learned tangent fails, because known structure needs no coverage.</li>
+<li>It gives the narrative's caveat a precise form: build in what is known, learn what the data can pay for, and use the tangent only where it is affordable (Q2).</li>
+</ul></li>
+<li><strong>Memorisation is a model-cost problem.</strong> A network that copies its training windows has a long description.
+<ul>
+<li>Today, memorisation is diagnosed after the fact (the memorisation ratio; the held-out-to-training residual ratio).</li>
+<li>A prequential code length (code each held-out window with the model trained on the windows before it) would be a selection criterion instead. Untested.</li>
+</ul></li>
+<li><strong>A known trap and a ready baseline.</strong> The likelihoods of deep generative models are dominated by how complex an input is.
+<ul>
+<li>Serrà et al. (ICLR 2020) correct the likelihood by a standard compressor's code length. <a href="https://arxiv.org/abs/1909.11480" target="_blank" rel="noopener">arXiv 1909.11480</a></li>
+<li>Goodier &amp; Campbell (2023) do the same for diffusion models. <a href="https://arxiv.org/abs/2310.17432" target="_blank" rel="noopener">arXiv 2310.17432</a></li>
+<li>Our denoiser is a diffusion-model quantity, so this correction applies and is a fair baseline.</li>
+</ul></li>
+</ol>
+<p><strong>Risk.</strong> MDL could turn out to be a re-description of what is already done. It earns its place only if it changes a decision (the dimension, the weighting or the score), and each of those can be tested on the existing synthetic testbeds in a day or two.</p>
+<p><strong>Prior art to check before claiming novelty:</strong></p>
+<ul>
+<li>MDL and Bayesian PCA;</li>
+<li>mixtures of factor analysers, the classical "simplest local structure" model, which should be a baseline in every domain anyway (12 Nov audit, §3.3);</li>
+<li>MDL-based outlier detection (Smets &amp; Vreeken and its follow-ups, e.g. COMPREX);</li>
+<li>complexity-corrected likelihoods.</li>
+</ul>
+<hr />
+<h2 id="3-where-the-work-could-perform-well-choosing-a-dataset">3. Where the work could perform well: choosing a dataset</h2>
+<p><strong>Why the choice matters more than the method.</strong> MAP F5–F7 and A1 say the learned tangent needs data that cover the healthy behaviour. F4 says known symmetries help where data are thin. So a dataset should be chosen for what the method needs, and checked <em>before</em> any method is built on it (27 Oct audit, rule 1).</p>
+<p><strong>What a good dataset has.</strong> Each property is tied to the project's own evidence:</p>
+<ol type="1">
+<li><strong>Coverage.</strong> Many healthy samples spanning the healthy behaviour: pooled units, or long records (F6, F7; GNSS e02).</li>
+<li><strong>A known healthy transformation</strong>, to show Q2: amplitude, level, time warp, speed (F4, F8).</li>
+<li><strong>Identifiable healthy novelty</strong> (new unit, condition or patient), for "rare is not abnormal" (F8, F12).</li>
+<li><strong>Low intrinsic dimension relative to the sample count.</strong> DCASE log-mel fails this (25–60 dimensions, nearly Gaussian; F12).</li>
+<li><strong>A published state of the art under an official protocol</strong> (SOTA_test).</li>
+</ol>
+<p><strong>Candidates.</strong> <em>How to read it.</em> One row per candidate dataset, one column per property above. Facts marked (m) are from memory and must be verified. "In hand" means downloaded and checked in one of the projects.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>coverage</th>
+<th>known transformation</th>
+<th>healthy novelty</th>
+<th>our evidence so far</th>
+<th>main risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ECG beats</strong> (MIT-BIH arrhythmia (m), PTB-XL in hand)</td>
+<td>many beats per record, many patients</td>
+<td>heart-rate time warp, baseline wander, amplitude</td>
+<td>new patient</td>
+<td>the learned tangent held the time shift on smooth cycle series incl. MITDB (s32); PTB-XL record-level residual 0.768 vs 0.860 published (x02)</td>
+<td>record-level labels in PTB-XL; beat segmentation needed; orthogonal residual below residual (x02)</td>
+</tr>
+<tr>
+<td><strong>DCASE 2022 Task 2</strong> (in hand)</td>
+<td>about 1,000 clips per section (m)</td>
+<td>machine speed, though not a pure shift in log-mel (d05)</td>
+<td>new operating condition, labelled</td>
+<td>denoiser above NN and Mahalanobis on clip vectors; 61 vs 78 published; tangent share fails on real data (F12)</td>
+<td>high dimension; top systems use section labels</td>
+</tr>
+<tr>
+<td><strong>Image features</strong> (MVTec AD, VisA, MVTec AD 2 (m))</td>
+<td>dense: many patches per image</td>
+<td>small translations</td>
+<td>weak (LOCO's logical anomalies (m))</td>
+<td>Phase 0: small gain on a saturated benchmark</td>
+<td>crowded field; MVTec AD at its ceiling</td>
+</tr>
+<tr>
+<td><strong>Multi-unit sensors</strong> (SMD's 28 machines (m); ESA-ADB)</td>
+<td>pooling across units</td>
+<td>level and amplitude per unit</td>
+<td>ESA-ADB is the only dataset found with labelled rare-but-healthy events</td>
+<td>none run; ESA-ADB access not verified</td>
+<td>size; multivariate pipeline</td>
+</tr>
+<tr>
+<td>TSB-AD-U</td>
+<td>one short stretch per series</td>
+<td>level, amplitude, time shift</td>
+<td>not labelled</td>
+<td>F1, F4, F5</td>
+<td>coverage too small for a learned tangent; keep as the development bench</td>
+</tr>
+<tr>
+<td>Volcano tremor, GNSS slow slip (in hand)</td>
+<td>few stations, decades of data</td>
+<td>uniform band rise lies along the set</td>
+<td>unlabelled</td>
+<td>few events; mixed (v03, e02)</td>
+<td>too few labelled events for a methods paper; park for an application paper</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Screening protocol (proposal; about one to two days per candidate, no new methods).</strong> Run the existing code on each candidate and report:</p>
+<ul>
+<li>(a) the learned dimension against training size: does it settle?</li>
+<li>(b) the share of a known-transformation step inside the learned tangent, against local PCA at matched size (the s32f code);</li>
+<li>(c) the memorisation ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mi>/</mi><msub><mi>d</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">d_1/d_2</annotation></semantics></math> of the clean estimates beside the inputs' own;</li>
+<li>(d) residual, NN, Mahalanobis and a mixture of factor analysers, as reference scores.</li>
+</ul>
+<p><strong>Choose the dataset where (a)–(c) show a structure that can be learned,</strong> not the one where (d) is highest.</p>
+<p><strong>My first choice to screen: ECG beats.</strong></p>
+<ul>
+<li>They match all five properties on the project's own evidence.</li>
+<li>PTB-XL is already in hand, and a beat-level representation is a small step from x02.</li>
+</ul>
+<p>The open question is whether x02's result (orthogonal residual below the plain residual) holds at beat level; x06 is already asking why.</p>
+<hr />
+<h2 id="4-papers-two-or-three-with-what-each-still-needs">4. Papers: two or three, with what each still needs</h2>
+<p><em>How to read it.</em> One paper per row block; "exists" lists results already logged (MAP §5); "missing" lists what a referee would ask for. Status is my assessment.</p>
+<h3 id="paper-a-build-in-what-is-known-learn-the-rest-q2">Paper A. Build in what is known, learn the rest (Q2)</h3>
+<ul>
+<li><strong>Claim.</strong> Known healthy transformations, built in as exact symmetries, remove false alarms that a learned structure cannot. A learned tangent is useful only for what remains.</li>
+<li><strong>Exists.</strong>
+<ul>
+<li>F4 (real, development, 3 seeds, cause isolated by a control).</li>
+<li>F8: the learned advantage is real for a new period, but for a new amplitude a closed form matches it.</li>
+<li>F2: a small resolved closed-form tangent gain on held-out data.</li>
+</ul></li>
+<li><strong>Missing.</strong>
+<ul>
+<li>s36 (known symmetries plus a learned tangent for the rest).</li>
+<li>An instance-normalisation baseline (e.g. RevIN (m)), because the 12 Nov audit flagged the mechanism as common.</li>
+<li>A second domain with a time warp: ECG beats.</li>
+<li>One disclosed held-out run (the third Eva look).</li>
+</ul></li>
+<li><strong>Status.</strong> The core result exists on the development split. <strong>Closest to a paper.</strong></li>
+</ul>
+<h3 id="paper-b-when-can-the-healthy-structure-be-learned-q1">Paper B. When can the healthy structure be learned? (Q1)</h3>
+<ul>
+<li><strong>Claim.</strong> At realistic sizes, what a network learns about the healthy structure is limited by coverage, not by sample count. This can be diagnosed without labels, and it explains when learned-geometry detectors fail.</li>
+<li><strong>Exists.</strong>
+<ul>
+<li>F6, F7 (s18, s18b, s32e audited, s32g, s28 phase 2).</li>
+<li>F10: label-free certificates (s22).</li>
+<li>F11: CNN against MLP (s09, s13, s23).</li>
+<li>s33a: telling regimes apart by dimension.</li>
+<li>The memorisation ratio.</li>
+</ul></li>
+<li><strong>Missing.</strong>
+<ul>
+<li>Seeds on s18b and s22.</li>
+<li>One real dataset with pooling, where coverage can be varied.</li>
+<li>The MDL dimension test of section 2, point 2, which would give the paper a principle as well as observations.</li>
+</ul></li>
+<li><strong>Status.</strong> Mostly synthetic. It can be written as an analysis paper largely from existing results.</li>
+</ul>
+<h3 id="paper-c-anomaly-as-excess-description-length-q3">Paper C. Anomaly as excess description length (Q3)</h3>
+<ul>
+<li><strong>Claim.</strong> Score a window by how much it costs to describe given the simplest healthy structure.
+<ul>
+<li>The structure has three parts: known symmetries at no cost, a learned structure, and a tangent dimension chosen by MDL.</li>
+<li>This unifies the residual, tangent and orthogonal residual, and known-symmetry scores, and fixes their weighting and dimension by one rule.</li>
+</ul></li>
+<li><strong>Exists.</strong> Pieces only: F2, F4, s28 (whitened score), the certificates.</li>
+<li><strong>Missing.</strong> All of it, tested on the dataset chosen by screening.</li>
+<li><strong>Status.</strong> An idea. <strong>The most original of the three, and the most speculative.</strong></li>
+</ul>
+<p><strong>Not proposed now:</strong> a volcano or GNSS application paper (too few labelled events; better after A or C exists), and the 12 Nov "learned tangent geometry under healthy novelty" headline (F5, F12 do not support it on real data yet; parts of it live on in A and C).</p>
+</section>
+<section id="v-proposal" class="doc" data-view="proposal"><p class="eyebrow">Proposal</p><h1>A lighter way to run the project</h1>
+<p><em>Written 23 Nov 2026 for the owner. Nothing here has been changed in any repository yet: each step in section 6 waits for the owner's go.</em></p>
+<h2 id="1-the-problem-in-numbers">1. The problem, in numbers</h2>
+<ul>
+<li><strong>Eleven repositories in five months.</strong> Hankel_AD, Hankel_CDC_AD, DG_AD, NP_AD, Wavelet_AD, SG_AD, Volcano_AD, Earthquake_AD, Tsunami_AD (never started), Sound_AD, SOTA_test.</li>
+<li><strong>Rules.</strong> Each repository has its own CLAUDE.md of 14–30 KB, 262 KB in all, mostly duplicated. Each session and each subagent loads one: roughly 7,000 tokens before any work starts.</li>
+<li><strong>Logs.</strong> SG_AD's progress log reached 1 MB in 24 days.</li>
+<li><strong>Results are spread over eight kinds of document:</strong> PROGRESS entries, full reports, short-form reports, one-page summaries, audits, STATUS files, weekly highlights and a presentation site. On top of these sit paper plans, a paper skeleton and an audit of the paper plan.</li>
+<li><strong>No single place says where we came from or why</strong> the direction changed. The weekly logs come closest.</li>
+<li><strong>The result for the owner:</strong> reports that are either too dense or too compressed to follow, and a path that cannot be recalled.</li>
+</ul>
+<h2 id="2-one-home">2. One home</h2>
+<ul>
+<li><strong>Keep SG_AD as the one active repository.</strong> Its code (<code>sg_ad/</code>) is what every application uses.
+<ul>
+<li>Start a fresh log there.</li>
+<li>Freeze the old one as <code>docs/PROGRESS_to_2026-11-23.md</code>, read-only.</li>
+</ul></li>
+<li><strong>Fold the application projects in as folders,</strong> <code>domains/&lt;name&gt;/</code> (sound, ecg, volcano, gnss, sota). Each folder holds its data pipeline and a README, and shares the one rules file.</li>
+<li><strong>Archive the rest.</strong>
+<ul>
+<li>Each archived repository gets a 10-line <code>ARCHIVE.md</code>: what it was for, its three main findings (from MAP §2), where its code is.</li>
+<li>Sessions stop opening there; VS Code currently opens in DG_AD, an archive.</li>
+<li>Tsunami_AD is marked "never started".</li>
+</ul></li>
+<li><strong>PhD-Research-Log keeps</strong> the weekly logs and this research map.</li>
+</ul>
+<h2 id="3-four-files-each-with-one-job">3. Four files, each with one job</h2>
+<p><em>How to read it.</em> One row per file. The size limit is what keeps each one readable.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>file</th>
+<th>its one job</th>
+<th>size limit</th>
+<th>updated when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COMPASS.md</code></td>
+<td>where we stand, the open questions, next steps, parking lot, decision log</td>
+<td>one page</td>
+<td>at each change of direction, and weekly</td>
+</tr>
+<tr>
+<td><code>FINDINGS.md</code></td>
+<td>the claims ledger: one row per claim, its evidence grade and its source</td>
+<td>about 40 rows</td>
+<td>only when a result changes a claim</td>
+</tr>
+<tr>
+<td><code>LOG.md</code></td>
+<td>dated entries, at most 15 lines each: which question, what was run, the result, the verdict, what it changes</td>
+<td>—</td>
+<td>each experiment</td>
+</tr>
+<tr>
+<td><code>results/&lt;id&gt;/card.md</code></td>
+<td>the result card (below), with <code>fig/</code> and <code>data/</code> beside it</td>
+<td>one page</td>
+<td>each experiment</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Full reports and audits remain, but only for results that go into a paper.</strong> The report-writer and report-auditor agents are kept for that.</li>
+<li><strong>The weekly supervisor log</strong> is built from the week's decision-log rows, changes to FINDINGS and cards, not written from scratch.</li>
+</ul>
+<h2 id="4-the-result-card-replaces-short-form-reports-and-summaries-for-routine-work">4. The result card (replaces short-form reports and summaries for routine work)</h2>
+<div class="sourceCode" id="cb1"><div class="tw"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><span class="path"></span><span class="fu"># &lt;id&gt;: &lt;the question in one sentence&gt;                    serves Q1 | Q2 | Q3</span></span>
+<span id="cb1-2"><span class="path"></span><span class="dt">&lt;</span><span class="kw">date</span><span class="dt">&gt;</span> · draft | checked · command or script that produced it</span>
+<span id="cb1-3"><span class="path"></span></span>
+<span id="cb1-4"><span class="path"></span>**Why.** One line: the earlier result or question that prompted it.</span>
+<span id="cb1-5"><span class="path"></span>**Setup.** Data and split; the arms, named in words; seeds; what is compared with what. At most five lines.</span>
+<span id="cb1-6"><span class="path"></span>**Figure.** One figure, every unit as a dot. How to read it: what a dot is, the unit, which way is good,</span>
+<span id="cb1-7"><span class="path"></span>the value of doing nothing and of a perfect method.</span>
+<span id="cb1-8"><span class="path"></span>**Findings.** At most three, in plain words, each with one number (with its interval) and the table it comes from.</span>
+<span id="cb1-9"><span class="path"></span>**Verdict.** Positive / negative / needs further research. Grade: synthetic or real; seeds; units; split.</span>
+<span id="cb1-10"><span class="path"></span>**What would overturn it.** One line.</span>
+<span id="cb1-11"><span class="path"></span>**What it changes.** The row of FINDINGS.md or line of COMPASS.md it changes, or &quot;nothing&quot;.</span></code></pre></div></div>
+<p>The card is written from the runner's saved tables, as now: no number typed by hand.</p>
+<h2 id="5-rules-one-short-file">5. Rules: one short file</h2>
+<p>A draft for SG_AD's CLAUDE.md, about 3 KB, replacing the 30 KB one.</p>
+<ul>
+<li>The GPU guide, the full report protocol, the vocabulary details and the presentation rules move to <code>docs/reference/</code>, read only when needed.</li>
+<li>The owner's standing rules are kept. They are compressed, not dropped.</li>
+</ul>
+<div class="sourceCode" id="cb2"><div class="tw"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><span class="path"></span><span class="fu"># CLAUDE.md: geometric anomaly detection (SG_AD)</span></span>
+<span id="cb2-2"><span class="path"></span></span>
+<span id="cb2-3"><span class="path"></span>Read COMPASS.md first (one page). Every experiment names the open question (Q1–Q3) it serves. If it fits none,</span>
+<span id="cb2-4"><span class="path"></span>propose a decision-log row in COMPASS.md and wait for the owner.</span>
+<span id="cb2-5"><span class="path"></span></span>
+<span id="cb2-6"><span class="path"></span><span class="fu">## Standards</span></span>
+<span id="cb2-7"><span class="path"></span><span class="ss">- </span>Report what the evidence shows, plainly, including negative results. No hyperbole.</span>
+<span id="cb2-8"><span class="path"></span><span class="ss">- </span>Keep three kinds of claim apart: run here; quoted from a paper; untested reading. Never present the last two as the first.</span>
+<span id="cb2-9"><span class="path"></span><span class="ss">- </span>State the protocol behind every number: data, split, metric, seeds.</span>
+<span id="cb2-10"><span class="path"></span><span class="ss">- </span>No numeric predictions or pass/fail thresholds. Before a run: question, measure, baseline. After: effect sizes with</span>
+<span id="cb2-11"><span class="path"></span>  intervals, where it works and where it does not.</span>
+<span id="cb2-12"><span class="path"></span><span class="ss">- </span>Before building anything, run one cheap check of its assumption on real development data.</span>
+<span id="cb2-13"><span class="path"></span><span class="ss">- </span>When a result disappoints, ablate before replacing. Two fixes fail in a row: stop and restate the problem in one sentence.</span>
+<span id="cb2-14"><span class="path"></span><span class="ss">- </span>Synthetic data test correctness; real data decide value. Baselines are references, never gates.</span>
+<span id="cb2-15"><span class="path"></span><span class="ss">- </span>The held-out split is used once, on a frozen method, and disclosed.</span>
+<span id="cb2-16"><span class="path"></span></span>
+<span id="cb2-17"><span class="path"></span><span class="fu">## Writing</span></span>
+<span id="cb2-18"><span class="path"></span><span class="ss">- </span>Chat: plain ASCII maths; define each term at first use; one or two numbers in prose; one verdict per finding</span>
+<span id="cb2-19"><span class="path"></span>  (positive / negative / needs further research); name arms in words.</span>
+<span id="cb2-20"><span class="path"></span><span class="ss">- </span>Docs: LaTeX maths. Residual r = x - D(x); tangent residual Pr; orthogonal residual (I-P)r; tangent share</span>
+<span id="cb2-21"><span class="path"></span>  |Pr|^2/|r|^2; say whether P is a true projector. &quot;Known healthy transformation&quot;, not &quot;nuisance direction&quot;.</span>
+<span id="cb2-22"><span class="path"></span>  Memorisation ratio = d1/d2 (nearest over second-nearest training point). Delay vector, not &quot;Hankel window&quot;.</span>
+<span id="cb2-23"><span class="path"></span>  Fibre = what the projection sends to one point.</span>
+<span id="cb2-24"><span class="path"></span><span class="ss">- </span>Each experiment: one LOG.md entry (at most 15 lines) and one result card. Full report and audit only for paper</span>
+<span id="cb2-25"><span class="path"></span>  results (docs/reference/reports.md). FINDINGS.md changes only when a claim changes.</span>
+<span id="cb2-26"><span class="path"></span><span class="ss">- </span>Paper reviews in docs/papers/, named by title; cite file:line or section, not memory.</span>
+<span id="cb2-27"><span class="path"></span></span>
+<span id="cb2-28"><span class="path"></span><span class="fu">## Compute and agents</span></span>
+<span id="cb2-29"><span class="path"></span><span class="ss">- </span>Jobs run in detached tmux with a FINISHED marker and one background watcher; never a blocking run.</span>
+<span id="cb2-30"><span class="path"></span><span class="ss">- </span>GPU hosts: key-based only, ssh -o BatchMode=yes. Never use, copy or echo the sshpass password in ~/.zshrc.</span>
+<span id="cb2-31"><span class="path"></span>  Hosts and commands: docs/reference/gpu.md.</span>
+<span id="cb2-32"><span class="path"></span><span class="ss">- </span>Agents: at most two at once, with a full brief; experiment-runner defaults to haiku (sonnet for hard code); no</span>
+<span id="cb2-33"><span class="path"></span>  forks; no reading fan-outs; surveys only overnight.</span>
+<span id="cb2-34"><span class="path"></span></span>
+<span id="cb2-35"><span class="path"></span><span class="fu">## Data</span></span>
+<span id="cb2-36"><span class="path"></span><span class="ss">- </span>Whakaari only together with other volcanoes, never alone.</span></code></pre></div></div>
+<p><strong>Saving:</strong> about 27 KB less per session start and per subagent, roughly 6,500 tokens each time. Several memory notes (vocabulary, report protocol, verdict wording) would then duplicate the rules file and can be merged into it.</p>
+<h2 id="6-guarding-against-drift">6. Guarding against drift</h2>
+<ul>
+<li><strong>One active branch and at most one side quest at a time.</strong> COMPASS names both.</li>
+<li><strong>Every experiment names its question.</strong> A new idea that fits none of Q1–Q3 goes to the parking lot, unless the owner adds a question. A decision-log row then says what is parked because of it.</li>
+<li><strong>Look back at each weekly log.</strong> Did this week's work follow from last week's results? If not, add a decision-log row saying why.</li>
+<li><strong>Before a new design, write the one-sentence problem it solves,</strong> and name the failing component of the last design. This is the 27 Oct audit's rule, applied to designs as well as to fixes.</li>
+</ul>
+<h2 id="7-migration-step-by-step-each-needs-the-owners-go">7. Migration, step by step (each needs the owner's go)</h2>
+<ol type="1">
+<li>The owner reads MAP, DIRECTIONS and COMPASS, and edits Q1–Q3 and the paper list, with the supervisors if possible.</li>
+<li>In SG_AD:
+<ul>
+<li>freeze <code>docs/PROGRESS.md</code>;</li>
+<li>start <code>LOG.md</code>;</li>
+<li>replace CLAUDE.md with the draft above;</li>
+<li>move the long sections into <code>docs/reference/</code>.</li>
+</ul></li>
+<li>Seed <code>FINDINGS.md</code> from MAP §5 (F1–F14).</li>
+<li>Write <code>ARCHIVE.md</code> in Hankel_AD, Hankel_CDC_AD, DG_AD, NP_AD, Wavelet_AD and Tsunami_AD.
+<ul>
+<li>Then fold Sound_AD, SOTA_test, Volcano_AD and Earthquake_AD into <code>SG_AD/domains/</code>, or archive them likewise.</li>
+<li>Open VS Code on SG_AD.</li>
+</ul></li>
+<li>Leave existing draft reports as they are. A draft is audited only if a paper needs it.</li>
+<li>Trim the memory index to what the new rules file does not already say.</li>
+</ol>
+</section>
+</main>
+<script>
+(function(){
+  const views=[...document.querySelectorAll('.doc')].map(s=>s.dataset.view);
+  function show(){
+    const h=(location.hash||'').slice(1); const v=views.includes(h)?h:views[0];
+    document.querySelectorAll('.doc').forEach(s=>s.hidden=s.dataset.view!==v);
+    document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.tab===v)||a.getAttribute('aria-current'));
+    document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  }
+  addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+  show();
+})();
+</script>

@@ -1,0 +1,70 @@
+digraph lineage {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, nodesep=0.25, ranksep=0.32, compound=true, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, penwidth=1.3, margin="0.12,0.06"];
+  edge  [color="#555555", arrowsize=0.6];
+
+  // colours by role
+  // positive on real data: green; positive synthetic or weak: yellow; negative: red; mixed/reference: grey; decision: blue
+
+  subgraph cluster0 { label="Jun 24 – Jul 14  ·  CDC on image features (weekly logs, weeks 1–3)"; style="rounded"; color="#999999"; fontcolor="#333333";
+    p0 [label="CDC drift on MVTec image features\nAUROC 0.992 → 0.995\n(benchmark at ceiling; tuned per category)", fillcolor="#fff3c4", color="#b58900"];
+  }
+  subgraph cluster1 { label="Jul 15 – Sep 15  ·  CDC on delay vectors, TSB-AD (weeks 4–11)"; style="rounded"; color="#999999";
+    d0 [label="Week 4: 'find a harder benchmark'\n→ TSB-AD univariate series", fillcolor="#bbdefb", color="#1565c0"];
+    p1a [label="CDC 0.488 VUS-PR vs PCA 0.51\n(870 series)", fillcolor="#ffcdd2", color="#c62828"];
+    p1b [label="Choosing (L, d) takes weeks 8–11", fillcolor="#eeeeee", color="#616161"];
+    p1c [label="Week 11 'SOTA' 0.616\n→ wrong VUS window (week 12)", fillcolor="#ffcdd2", color="#c62828"];
+  }
+  subgraph cluster2 { label="Sep 16 – Oct 6  ·  Hankel_AD, Hankel_CDC_AD"; style="rounded"; color="#999999";
+    p2a [label="Global delay subspace\nEva 0.573 after 5 bug fixes", fillcolor="#eeeeee", color="#616161"];
+    p2b [label="CDC tangent = plain nearest neighbour\n(+0.019, p = 0.31)", fillcolor="#ffcdd2", color="#c62828"];
+    p2c [label="Locality ≫ one global subspace\n(OPPORTUNITY, ~10×)", fillcolor="#c8e6c9", color="#2e7d32"];
+    d2 [label="Pivot: learn the geometry with networks\n(CDC package too slow, no gain)", fillcolor="#bbdefb", color="#1565c0"];
+  }
+  subgraph cluster3 { label="Sep 29 – Oct 27  ·  DG_AD, NP_AD"; style="rounded"; color="#999999";
+    p3a [label="Denoiser + metric network: Eva 0.594\n+0.026 over nearest neighbour (5 seeds)\nlearned tangent +0.008, unresolved", fillcolor="#c8e6c9", color="#2e7d32"];
+    p3c [label="Leaderboard moves (20 Oct)\n→ 12-view nearest neighbour 0.639 / 0.675", fillcolor="#eeeeee", color="#616161"];
+    p3d [label="Haar ladder, U-Net (−0.149),\nfiberad energy (−0.180), NP_AD (0.489)", fillcolor="#ffcdd2", color="#c62828"];
+    d3 [label="27 Oct audit: build-and-abandon;\ncorrections worth ≤ 0.02", fillcolor="#bbdefb", color="#1565c0"];
+  }
+  subgraph cluster4 { label="Oct 27 – 30  ·  Wavelet_AD"; style="rounded"; color="#999999";
+    p4a [label="Wavelets: best on 1–3-sample anomalies;\nbest window follows anomaly length", fillcolor="#eeeeee", color="#616161"];
+    p4c [label="Phase score: synthetic timing ✓,\nTuning +0.01 as an extra member", fillcolor="#fff3c4", color="#b58900"];
+    d4 [label="30 Oct: leave the baseline track;\nfind what learned geometry is good at", fillcolor="#bbdefb", color="#1565c0"];
+  }
+  subgraph cluster5 { label="Oct 30 – Nov 8  ·  SG_AD tools"; style="rounded"; color="#999999";
+    p5a [label="Synthetic: CNN denoiser learns the set,\ntangents and dimension (s01, s09, s12A)", fillcolor="#fff3c4", color="#b58900"];
+    p5b [label="Tuning: tangent adds nothing;\nlearned dimension ≈ 1 (s12B)", fillcolor="#ffcdd2", color="#c62828"];
+    p5c [label="Learned dimension follows coverage,\nnot window count (s18, s18b)", fillcolor="#fff3c4", color="#b58900"];
+    d5 [label="4 Nov meeting: five questions;\nVolcano, Earthquake, Tsunami opened", fillcolor="#bbdefb", color="#1565c0"];
+  }
+  subgraph cluster6 { label="Nov 4 – 12  ·  projectors, read-outs, applications"; style="rounded"; color="#999999";
+    p6a [label="Noise in the learned tangent\nmakes a projection (s21, tori)", fillcolor="#fff3c4", color="#b58900"];
+    p6b [label="Stretch denoiser, posterior read-outs\n≈ old residual (s25–s28)", fillcolor="#ffcdd2", color="#c62828"];
+    p6c [label="Learned set excuses new healthy\nwindows (s30, synthetic)", fillcolor="#fff3c4", color="#b58900"];
+    p6d [label="Volcano v03, GNSS e02:\nfew events, mixed", fillcolor="#eeeeee", color="#616161"];
+    d6 [label="12 Nov: cross-domain paper plan;\naudit: every tangent claim synthetic", fillcolor="#bbdefb", color="#1565c0"];
+  }
+  subgraph cluster7 { label="Nov 12 – 23  ·  'rare is not abnormal'; Sound_AD, SOTA_test"; style="rounded"; color="#999999";
+    p7a [label="Built-in level/amplitude symmetry:\nfalse alarms 0.57 → 0.32 (s31 step 3, 3 seeds)", fillcolor="#c8e6c9", color="#2e7d32"];
+    p7b [label="Thin tangent = training data span little;\nno edge over local PCA (s32e–g)", fillcolor="#eeeeee", color="#616161"];
+    p7c [label="Tangent noise on real series:\nno detection change (s35)", fillcolor="#ffcdd2", color="#c62828"];
+    p7d [label="DCASE: tangent share fails on real;\n30 new-condition clips help (d03, d07)", fillcolor="#eeeeee", color="#616161"];
+    p7e [label="vs published SOTA: DCASE 61 vs 78,\nPTB-XL 0.77 vs 0.86 (SOTA_test)", fillcolor="#ffcdd2", color="#c62828"];
+    p7f [label="20 Nov: spacetime metric,\ngeodesic network (s37, s38)", fillcolor="#eeeeee", color="#616161", style="rounded,filled,dashed"];
+  }
+
+  p0 -> d0 -> p1a -> p1b -> p1c;
+  p1c -> p2a; p1c -> p2b; p2b -> p2c; p2b -> d2;
+  d2 -> p3a -> p3c -> p3d -> d3;
+  d3 -> p4a -> d4; p4a -> p4c;
+  d4 -> p5a -> p5b -> p5c;
+  p5c -> d5 -> p6d;
+  p5c -> p6a; p5b -> p6b; p6b -> p6c [label=" 11 Nov: back\n to geometry", fontsize=9];
+  p6a -> d6; p6c -> d6;
+  d6 -> p7a; d6 -> p7b; d6 -> p7d; d6 -> p7e; p6a -> p7c; p5c -> p7b;
+  d6 -> p7f [style=dashed];
+  p7a -> p7d [style=invis]; p7b -> p7e [style=invis]; p7c -> p7f [style=invis];
+  p0 -> p7e [style=dotted, color="#b58900", constraint=false, label=" dense coverage\n left behind", fontsize=9, fontcolor="#8a6d00"];
+
+}
