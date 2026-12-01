@@ -1,7 +1,7 @@
 # Compass
 
 *One page. Read it first in every session. Update it whenever the direction changes, and at each weekly log. Last
-updated 23 Nov 2026 (first version: a proposal, to be edited by the owner and agreed with the supervisors).*
+updated 2 Dec 2026 (Week 22 log; first version 23 Nov: a proposal, to be edited by the owner and agreed with the supervisors).*
 
 ## The narrative
 Data are structured. We learn the simplest structure of the data. Data that lie on this structure are normal. The
@@ -27,9 +27,13 @@ simplest structure is not always learnable, so a learned tangent space serves as
   idea stays in DIRECTIONS §2 for later.
 
 ## Current branch
-**Positive geometry paper (owner, 23 Nov):** curved denoiser geometry under healthy shift, ECG beats first (PTB-XL,
-heart-rate interior hole). Serves Q2, with a label-free learnability check for Q1. Plan:
-`SG_AD/docs/planning/plan_positive_geometry_paper_2026-11-23.md`. Next: the Phase 1 brief (beat extraction, C1, C2).
+**Heavy-tailed cometrics paper (owner, 1 Dec):** Dark Machines (4 LHC channels) as the main case; PLAsTiCC and
+UBnormal as cross-domain transfer. A cometric network trained with Student-$t$ noise sees distance from the normal set;
+under Gaussian noise it cannot. Serves Q1 (loosely: when learned local geometry carries a usable signal; label-free
+codimension check) and Q2 (nuisance projection of known healthy transformations). Plan:
+`SG_AD/docs/planning/plan_heavy_tailed_cometrics_paper_2026-12-01.md`. Next: Phase 0 (2 Dec slides fixed & expanded with DM locked/DTE and transfer results; remaining: independent audit of DM locked test from saved scores, 5 result cards + LOG entries). The DM locked test was opened 30 Nov; PLAsTiCC,
+UBnormal locked halves and the DM Secret set are still unopened.
+*Parked 1 Dec:* the positive geometry paper (ECG), `plan_positive_geometry_paper_2026-11-23.md`.
 Nothing running.
 
 ## To look at (unseen or unfinished results; checked 23 Nov, afternoon)
@@ -94,3 +98,5 @@ what is parked because of it. Dates before 23 Nov are reconstructed from the log
 | 23 Nov | Q3 (description length) and Paper C parked | owner | no added complication for now |
 | 23 Nov | Paper A (s31 step 3 + s36) → positive geometry paper: curved denoiser geometry under healthy shift, ECG beats first | owner | audit 23 Nov: s31 step 3 ≈ RevIN; F8 (curved set excuses a new period) is the strongest positive mechanism |
 | 23 Nov | Paper 2 idea (process geometry, IGM/LogDet) noted and parked until Paper 1 is submitted | owner | capture the idea without drifting from Paper 1 |
+| ~25–26 Nov (reconstructed) | positive geometry paper (ECG) → zero-training screen of 11 domains (Gate 1) → Dark Machines | owner | ECG, bearings, robotics, turbines, 3D scans showed no headroom over simple baselines; DM left +0.10 to +0.25 AUC |
+| 1 Dec | → heavy-tailed cometrics paper: DM main, PLAsTiCC and UBnormal cross-domain; ECG paper parked | owner | Student-$t$ cometric mechanism holds on 4 DM channels and transfers to two other domains |
